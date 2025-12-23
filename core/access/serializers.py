@@ -1,5 +1,7 @@
 from rest_framework import serializers
 
+from core.access.models import Role
+
 
 class RoleCreateSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=50)
@@ -19,3 +21,8 @@ class AssignPermissionSerializer(serializers.Serializer):
 class AssignRoleSerializer(serializers.Serializer):
     user_id = serializers.UUIDField()
     role_id = serializers.IntegerField()
+
+class RoleListSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Role
+        fields = ("id", "name")

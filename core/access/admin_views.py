@@ -14,7 +14,7 @@ from core.access.serializers import (
     RoleCreateSerializer,
     PermissionCreateSerializer,
     AssignPermissionSerializer,
-    AssignRoleSerializer,
+    AssignRoleSerializer, RoleListSerializer,
 )
 
 class RoleCreateView(APIView):
@@ -93,3 +93,18 @@ class AssignRoleToUserView(APIView):
         )
 
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+class RoleListView(APIView):
+    permission_classes = [IsAdmin]
+    serializer_class = RoleListSerializer
+
+    @extend_schema(
+        tags=["Admin"],
+        responses={200: RoleListSerializer(many=True), 403: None},
+        summary="Get all roles",
+        description="Returns list of all roles with their IDs",
+    )
+    def get(self, request):
+        roles = Role.objects.all()
+        serializer = self.serializer_class(roles, many=True)
+        return Response(serializer.data)
