@@ -1,24 +1,23 @@
 from rest_framework.authentication import BaseAuthentication
 from rest_framework.exceptions import AuthenticationFailed
-from core.authjwt.utils import decode_token
+
 from core.users.models import User
+from core.authjwt.utils import decode_token
 
 
 class JWTAuthentication(BaseAuthentication):
     def authenticate(self, request):
-        header = request.headers.get("Authorization")
-        if not header:
+        auth_header = request.headers.get("Authorization")
+
+        if not auth_header:
             return None
 
-        if not header.startswith("Bearer "):
-            raise AuthenticationFailed("Invalid token header")
+        if not auth_header.startswith("Bearer "):
+            raise AuthenticationFailed("Invalid Authorization header")
 
-        token = header.split(" ")[1]
+        token = auth_header.split(" ")[1]
 
-        try:
-            payload = decode_token(token)
-        except Exception:
-            raise AuthenticationFailed("Invalid or expired token")
+        payload = decode_token(token)
 
         if payload.get("type") != "access":
             raise AuthenticationFailed("Invalid access token")
@@ -28,4 +27,4 @@ class JWTAuthentication(BaseAuthentication):
         except User.DoesNotExist:
             raise AuthenticationFailed("User not found")
 
-        return (user, None)
+        return (user, token)

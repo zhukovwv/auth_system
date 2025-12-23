@@ -1,11 +1,20 @@
-from core.access.models import Permission, UserRole
+from core.access.models import Permission
 
 
 def user_has_permission(*, user, resource: str, action: str) -> bool:
-    roles = UserRole.objects.filter(user=user).values_list("role_id", flat=True)
+    permissions = (
+        Permission.objects
+        .filter(
+            rolepermission__role__userrole__user=user
+        )
+        .distinct()
+    )
 
-    return Permission.objects.filter(
-        rolepermission__role_id__in=roles,
-        resource=resource,
-        action=action
-    ).exists()
+    for perm in permissions:
+        resource_match = perm.resource == "*" or perm.resource == resource
+        action_match = perm.action == "*" or perm.action == action
+
+        if resource_match and action_match:
+            return True
+
+    return False
