@@ -7,9 +7,33 @@ from core.authjwt.utils import generate_access_token, generate_refresh_token
 from django.utils import timezone
 from core.authjwt.models import TokenBlacklist
 from core.authjwt.utils import decode_token
+from drf_spectacular.utils import extend_schema
 
 
 class LoginView(APIView):
+
+    @extend_schema(
+        request={
+            "application/json": {
+                "type": "object",
+                "properties": {
+                    "email": {"type": "string"},
+                    "password": {"type": "string"},
+                },
+                "required": ["email", "password"],
+            }
+        },
+        responses={
+            200: {
+                "type": "object",
+                "properties": {
+                    "access": {"type": "string"},
+                    "refresh": {"type": "string"},
+                },
+            }
+        },
+        tags=["Auth"],
+    )
     def post(self, request):
         email = request.data.get("email")
         password = request.data.get("password")
@@ -29,6 +53,19 @@ class LoginView(APIView):
 
 
 class LogoutView(APIView):
+    @extend_schema(
+        request={
+            "application/json": {
+                "type": "object",
+                "properties": {
+                    "refresh": {"type": "string"},
+                },
+                "required": ["refresh"],
+            }
+        },
+        responses={204: None},
+        tags=["Auth"],
+    )
     def post(self, request):
         refresh = request.data.get("refresh")
 
