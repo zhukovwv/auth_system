@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'core.users',
     'core.access',
     'core.authjwt',
+    'core.mock_documents',
 ]
 
 REST_FRAMEWORK = {

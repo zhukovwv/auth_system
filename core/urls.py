@@ -13,4 +13,5 @@ urlpatterns = [
     ),
 
     path("api/auth/", include("core.authjwt.urls")),
+    path("api/documents/", include("core.mock_documents.urls")),
 ]
