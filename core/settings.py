@@ -34,8 +34,8 @@ DEBUG = os.getenv('DEBUG', False)
 ALLOWED_HOSTS = []
 
 #jwt
-JWT_ACCESS_TOKEN_LIFETIME_MINUTES = timedelta(minutes=os.getenv('JWT_ACCESS_TTL_MINUTES', 15))
-JWT_REFRESH_TOKEN_LIFETIME_DAYS = timedelta(days=os.getenv('JWT_REFRESH_TTL_DAYS', 7))
+JWT_ACCESS_TOKEN_LIFETIME_MINUTES = timedelta(minutes=int(os.getenv('JWT_ACCESS_TTL_MINUTES', 15)))
+JWT_REFRESH_TOKEN_LIFETIME_DAYS = timedelta(days=int(os.getenv('JWT_REFRESH_TTL_DAYS', 7)))
 JWT_ALGORITHM = "HS256"
 
 
