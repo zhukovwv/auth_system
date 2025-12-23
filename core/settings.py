@@ -59,18 +59,13 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'Auth System API',
-    'DESCRIPTION': 'Custom authentication and authorization system',
-    'VERSION': '1.0.0',
-    'SERVE_INCLUDE_SCHEMA': False,
-
-    'SECURITY': [
-        {
-            'BearerAuth': []
-        }
-    ],
-    'COMPONENT_SPLIT_REQUEST': True,
+    "TITLE": "Auth System API",
+    "DESCRIPTION": "Custom authentication & authorization system",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SECURITY": [{"JWTAuth": []}],
 }
+
 
 
 MIDDLEWARE = [

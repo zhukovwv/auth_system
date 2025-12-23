@@ -1,10 +1,9 @@
 from drf_spectacular.extensions import OpenApiAuthenticationExtension
-from core.authjwt.authentication import JWTAuthentication
 
 
 class JWTAuthenticationScheme(OpenApiAuthenticationExtension):
-    target_class = JWTAuthentication
-    name = "BearerAuth"
+    target_class = "core.authjwt.authentication.JWTAuthentication"
+    name = "JWTAuth"
 
     def get_security_definition(self, auto_schema):
         return {
