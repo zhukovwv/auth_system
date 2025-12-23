@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 import os
+from datetime import timedelta
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -28,9 +29,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', False)
 
 ALLOWED_HOSTS = []
+
+#jwt
+JWT_ACCESS_TOKEN_LIFETIME_MINUTES = timedelta(minutes=os.getenv('JWT_ACCESS_TTL_MINUTES', 15))
+JWT_REFRESH_TOKEN_LIFETIME_DAYS = timedelta(days=os.getenv('JWT_REFRESH_TTL_DAYS', 7))
+JWT_ALGORITHM = "HS256"
 
 
 # Application definition
